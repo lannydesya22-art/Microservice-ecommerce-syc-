@@ -1,0 +1,19 @@
+{
+  "name": "microservice-ecommerce",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "scripts": {
+    "start": "concurrently --names \"GATEWAY,USER,CUSTOMER,PRODUCT,TRANSACTION\" --prefix-colors \"blue,green,yellow,magenta,cyan\" \"cd api-gateway && node app.js\" \"cd user-service/src/ && node app.js\" \"cd customer-service/src/ && node app.js\" \"cd product-service/src/ && node app.js\" \"cd transaction-service/src/ && node app.js\""
+  }
+
+}
